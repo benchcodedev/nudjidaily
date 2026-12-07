@@ -39,6 +39,9 @@
         ],
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
+        ],
+        "vercel": [
+            "@php -r \"if (!file_exists('public/build/manifest.json') && trim((string) shell_exec('command -v npm 2>/dev/null')) !== '') { passthru('npm ci --no-audit --no-fund && npm run build'); }\""
         ]
     },
     "extra": {
